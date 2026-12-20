@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#090d14">
+  <meta name="description" content="Signal — AI market and geopolitical risk intelligence.">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+  <title>Signal — Intelligence, in context</title>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Signal home"><span class="brand-mark">S</span><span>SIGNAL<span class="brand-sub">INTELLIGENCE</span></span></a>
+      <div class="top-actions"><span class="live-dot"></span><span id="connection-label">Connecting</span><button class="icon-button" id="refresh-btn" aria-label="Refresh data" title="Refresh">↻</button></div>
+    </header>
+    <main>
+      <section class="hero">
+        <div class="eyebrow">MARKET & GEOPOLITICAL MONITOR</div>
+        <h1>See what’s moving.<br><span>Understand what matters.</span></h1>
+        <p>Signals across markets, AI infrastructure and global events — connected into one clearer picture.</p>
+        <div class="hero-meta"><span id="updated-at">Awaiting first data sync</span><span class="meta-separator">·</span><span>Independent intelligence</span></div>
+      </section>
+      <section class="mode-row">
+        <div><div class="section-kicker">YOUR VIEW</div><div class="section-title">Choose your depth</div></div>
+        <div class="segmented" role="group" aria-label="Reading mode"><button class="active" data-mode="simple">Quick read</button><button data-mode="professional">Analyst brief</button></div>
+      </section>
+      <nav class="tabs" aria-label="Intelligence sections">
+        <button class="tab active" data-tab="overview">Overview</button>
+        <button class="tab" data-tab="market">Markets & AI</button>
+        <button class="tab" data-tab="geopolitical">Geopolitical</button>
+        <button class="tab" data-tab="history">Event history</button>
+      </nav>
+      <section id="overview-panel" class="panel">
+        <div class="metric-grid">
+          <article class="metric-card"><span class="metric-label">ACTIVE EVENTS</span><strong id="metric-active">—</strong><small>Across all intelligence desks</small></article>
+          <article class="metric-card"><span class="metric-label">HIGH SEVERITY</span><strong id="metric-high">—</strong><small>Events scored 60 or higher</small></article>
+          <article class="metric-card"><span class="metric-label">SOURCES TRACKED</span><strong id="metric-sources">—</strong><small>Articles linked to events</small></article>
+        </div>
+        <div class="section-heading"><div><div class="section-kicker">SITUATIONAL AWARENESS</div><h2>What deserves attention</h2></div><span class="subtle" id="event-count">0 events</span></div>
+        <div id="overview-events" class="event-list"><div class="empty-state"><div class="empty-icon">⌁</div><h3>Intelligence feed is being connected</h3><p>When verified events are published to Signal, the most consequential developments will appear here. This space will not fill with invented headlines.</p></div></div>
+      </section>
+      <section id="market-panel" class="panel hidden">
+        <div class="section-heading"><div><div class="section-kicker">CAPITAL, COMPUTE & CREDIT</div><h2>Markets & AI infrastructure</h2></div></div>
+        <p class="panel-intro">Tracking the links between AI investment, data-center expansion, chip demand, financing conditions and real-world monetization.</p>
+        <div class="focus-grid"><article><span>01</span><h3>AI capital expenditure</h3><p>Buildout pace, funding sources, commitments and returns on invested capital.</p></article><article><span>02</span><h3>Compute supply chain</h3><p>Semiconductors, power, cooling, data centers and critical infrastructure.</p></article><article><span>03</span><h3>Credit & financial stress</h3><p>Leverage, private credit, leases, guarantees and refinancing pressure.</p></article><article><span>04</span><h3>Demand & monetization</h3><p>Customer adoption, revenue quality, margins and evidence of durable demand.</p></article></div>
+        <div class="section-heading"><div><div class="section-kicker">MARKET DESK</div><h2>Current events</h2></div></div><div id="market-events" class="event-list"></div>
+      </section>
+      <section id="geopolitical-panel" class="panel hidden">
+        <div class="section-heading"><div><div class="section-kicker">GLOBAL RISK DESK</div><h2>Geopolitical developments</h2></div></div>
+        <p class="panel-intro">Monitoring escalation, sanctions, trade policy, export controls, shipping routes, diplomacy and strategic resources — with potential economic transmission paths.</p>
+        <div class="focus-grid"><article><span>01</span><h3>Conflict & escalation</h3><p>Changes in intensity, geographic spread and risk of wider involvement.</p></article><article><span>02</span><h3>Trade & sanctions</h3><p>Tariffs, restrictions, agreements and retaliatory measures.</p></article><article><span>03</span><h3>Supply routes</h3><p>Shipping disruption, chokepoints, energy and critical materials.</p></article><article><span>04</span><h3>Diplomacy</h3><p>Negotiations, alliances, policy shifts and de-escalation signals.</p></article></div>
+        <div class="section-heading"><div><div class="section-kicker">GEOPOLITICAL DESK</div><h2>Current events</h2></div></div><div id="geopolitical-events" class="event-list"></div>
+      </section>
+      <section id="history-panel" class="panel hidden">
+        <div class="section-heading"><div><div class="section-kicker">CHANGE OVER TIME</div><h2>Severity history</h2></div></div>
+        <p class="panel-intro">An event’s severity is tracked separately from confidence. Movement reflects changes in assessed impact, not a prediction of market returns.</p>
+        <div id="history-events" class="event-list"><div class="empty-state compact"><h3>No history recorded yet</h3><p>Severity snapshots will appear after events receive their first assessments.</p></div></div>
+      </section>
+      <section class="method-note"><div class="method-icon">i</div><div><strong>How to read Signal</strong><p>Severity measures assessed potential impact (0–100). Confidence describes the strength of supporting evidence. These are analytical judgments, not probabilities or investment advice.</p></div></section>
+      <section class="feedback"><div><strong>Is this view useful?</strong><span>Help us make Signal clearer.</span></div><div class="feedback-actions"><button data-rating="useful">Useful</button><button data-rating="confusing">Confusing</button><button data-rating="not_useful">Not useful</button></div><span id="feedback-status" aria-live="polite"></span></section>
+    </main>
+    <footer><span class="brand-footer">SIGNAL / INTELLIGENCE</span><span>Evidence first. Context always.</span><span>© <span id="year"></span> Signal</span></footer>
+  </div>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
