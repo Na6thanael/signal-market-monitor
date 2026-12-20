@@ -1,0 +1,27 @@
+name: Signal RSS ingestion
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 */2 * * *"
+permissions:
+  contents: read
+jobs:
+  ingest:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger protected Supabase ingestion function
+        env:
+          INGEST_URL: ${{ secrets.SIGNAL_INGEST_URL }}
+          INGEST_SECRET: ${{ secrets.SIGNAL_INGEST_SECRET }}
+        run: |
+          set -euo pipefail
+          if [ -z "$INGEST_URL" ] || [ -z "$INGEST_SECRET" ]; then
+            echo "Missing SIGNAL_INGEST_URL or SIGNAL_INGEST_SECRET repository secrets."
+            exit 1
+          fi
+          curl --fail-with-body --silent --show-error \
+            --max-time 120 \
+            -X POST "$INGEST_URL" \
+            -H "Content-Type: application/json" \
+            -H "x-ingest-secret: $INGEST_SECRET" \
+            -d '{}'
